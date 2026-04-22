@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStream | Discover Your Next Favorite Movie</title>
+    <meta name="description" content="Discover, search, and track your favorite movies with CineStream. A modern movie browsing platform powered by TMDB.">
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="fas fa-film"></i> Cine<span>Stream</span>
+            </a>
+
+            <div class="nav__search">
+                <input type="text" id="search-input" placeholder="Search movies..." autocomplete="off">
+                <button id="search-button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav__actions">
+                <button id="favorites-btn" class="nav__action-btn" title="Favorites">
+                    <i class="far fa-heart"></i>
+                    <span id="favorites-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero__backdrop" id="hero-backdrop"></div>
+            <div class="hero__content container">
+                <h1 id="hero-title" class="hero__title">Discover the Best Movies</h1>
+                <p id="hero-overview" class="hero__overview">Explore thousands of movies, from trending hits to classic favorites.</p>
+                <div class="hero__btns">
+                    <button id="hero-details-btn" class="btn btn--primary">View Details</button>
+                    <button id="hero-trailer-btn" class="btn btn--outline">Watch Trailer</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Sort Section -->
+        <section class="controls container">
+            <div class="controls__title">
+                <h2 id="section-title">Popular Movies</h2>
+            </div>
+            <div class="controls__group">
+                <div class="sort">
+                    <label for="sort-select">Sort By:</label>
+                    <select id="sort-select">
+                        <option value="popularity.desc">Popularity</option>
+                        <option value="release_date.desc">Release Date (Newest)</option>
+                        <option value="vote_average.desc">Rating (High to Low)</option>
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="genre-select">Genre:</label>
+                    <select id="genre-select">
+                        <option value="">All Genres</option>
+                        <!-- Genres will be populated by JS -->
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Grid -->
+        <section class="movies container">
+            <div class="movie-grid" id="movie-grid">
+                <!-- Movie cards will be injected here -->
+                <!-- Loading skeletons -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+            
+            <div class="loading-more" id="loading-more">
+                <div class="spinner"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movie-modal">
+        <div class="modal__overlay" id="modal-overlay"></div>
+        <div class="modal__container">
+            <button class="modal__close" id="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal__content" id="modal-content">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <i class="fas fa-film"></i> Cine<span>Stream</span>
+                </div>
+                <p class="footer__text">Discover your next favorite movie. Powered by TMDB API.</p>
+                <div class="footer__socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer__copy">
+                &copy; 2024 CineStream. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
